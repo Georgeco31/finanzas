@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==8.4.2
+# Agno contracts + temporary SQLite/Gemini configuration tests (no model calls).
+agno[os,google,sqlite]==3.1.8

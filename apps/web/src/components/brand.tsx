@@ -1,0 +1,1 @@
+export function Brand({compact=false}:{compact?:boolean}){return <span className="brand"><svg width="25" height="25" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 23V5h18M5 14h13M12 23V10h11" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>{!compact&&<span>Finanzas<span className="brand-ai"> AI</span></span>}</span>;}

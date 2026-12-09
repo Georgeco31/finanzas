@@ -1,0 +1,46 @@
+{
+  "name": "finanzas-web",
+  "version": "0.5.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "NODE_ENV=production node server.mjs",
+    "build": "next build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:integration": "node --import tsx --test tests/integration.ts"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.5",
+    "katex": "0.19.1",
+    "lucide-react": "^0.474.0",
+    "next": "15.5.29",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-markdown": "9.1.0",
+    "rehype-katex": "7.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@eslint/eslintrc": "^3.3.1",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^22",
+    "@types/react": "^18.3",
+    "@types/react-dom": "^18.3",
+    "autoprefixer": "^10.4.22",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "15.5.29",
+    "postcss": "8.5.23",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "katex": "$katex",
+    "postcss": "$postcss"
+  }
+}

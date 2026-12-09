@@ -1,0 +1,20 @@
+/** Trust only the project's CA in a dedicated Firefox profile. Never changes macOS trust. */
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const require=createRequire(path.join(root,'apps/web/package.json'));
+const {firefox}=require('playwright');
+const profile=path.join(root,'.runtime/firefox-local');
+const ca=path.join(root,'.local-tls/ca.pem');
+fs.mkdirSync(profile,{recursive:true,mode:0o700});
+const certutil=process.env.FINANZAS_CERTUTIL||'/opt/homebrew/bin/certutil';
+if(!fs.existsSync(path.join(profile,'cert9.db')))execFileSync(certutil,['-N','--empty-password','-d','sql:'+profile]);
+execFileSync(certutil,['-A','-d','sql:'+profile,'-n','Finanzas AI local CA','-t','C,,','-i',ca]);
+const context=await firefox.launchPersistentContext(profile,{headless:false,ignoreHTTPSErrors:false,viewport:{width:1440,height:900}});
+const page=context.pages()[0]||await context.newPage();
+await page.goto('https://localhost:3000');
+console.log('Dedicated Firefox profile; close this window or press Ctrl+C to stop.');
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,async()=>{await context.close();process.exit(0);});

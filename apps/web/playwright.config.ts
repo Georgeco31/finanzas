@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests/e2e',timeout:180000,workers:1,fullyParallel:false,retries:0,reporter:[['list'],['json',{outputFile:'../../artifacts/phase5/playwright-results.json'}]],use:{browserName:'firefox',baseURL:process.env.FINANZAS_WEB_ORIGIN||'https://localhost:3000',headless:true,ignoreHTTPSErrors:false,viewport:{width:1440,height:900},trace:'retain-on-failure',screenshot:'only-on-failure'},outputDir:'test-results'});
